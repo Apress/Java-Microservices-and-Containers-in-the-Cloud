@@ -9,7 +9,7 @@ COPY --from=prebuild /root/.m2 /root/.m2
 COPY ./02-ProductWeb .
 RUN mvn clean package
 
-FROM openjdk:17-jdk-alpine
+FROM eclipse-temurin:17-jdk-jammy
 COPY --from=build ./target/*.jar app.jar
 EXPOSE 8080
 ENTRYPOINT ["java","-jar","app.jar"]
